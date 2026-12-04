@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { BASE_URL } from "../services/api";
 import Navbar from "../components/Navbar";
 import {
   FiUploadCloud,
@@ -117,7 +118,7 @@ export default function CreateEvent() {
       setLoading(true);
       setMessage(null);
 
-      await axios.post("http://localhost:5000/api/events", payload, {
+      await axios.post(`${BASE_URL}/api/events`, payload, {
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "multipart/form-data",
